@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Sets the viewport for a responsive, mobile-first design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | Reboot Health</title>
+    
+    <!-- Google Fonts Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Design System Embedded Below -->
+    <style>
+        /* ==========================================================================
+           Reboot Health Mobile Design System - V1.0
+           ========================================================================== */
+
+        /* --------------------------------------------------
+           1. DESIGN TOKENS (STYLES)
+           - Stored as CSS Custom Properties for reusability.
+           -------------------------------------------------- */
+        :root {
+            /* 1.1. Color System (Accessible Palette) */
+            --color-primary: #007AFF;
+            --color-primary-hover: #0056B3;
+            --color-secondary: #5AC8FA;
+            --color-text-primary: #1C1C1E;
+            --color-text-secondary: #8E8E93;
+            --color-surface: #FFFFFF;
+            --color-background: #F2F2F7;
+            --color-border: #E5E5EA;
+            --color-success: #34C759;
+            --color-warning: #FFCC00;
+            --color-error: #FF3B30;
+            --color-info: #007AFF; /* Using primary for info */
+
+            /* 1.2. Typography Scale */
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-size-h1: 34px;
+            --font-size-h2: 22px;
+            --font-size-body: 16px;
+            --font-size-caption: 14px;
+            --font-size-nav: 10px;
+            --line-height-heading: 1.2;
+            --line-height-body: 1.5;
+
+            /* 1.3. Spacing System (8px Grid) */
+            --spacing-xs: 4px;
+            --spacing-s: 8px;
+            --spacing-m: 16px;
+            --spacing-l: 24px;
+            --spacing-xl: 32px;
+            
+            /* 1.4. Effects */
+            --radius-m: 8px;
+            --radius-l: 16px;
+            --shadow-m: 0px 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* --------------------------------------------------
+           2. GLOBAL & TYPOGRAPHY STYLES
+           - Establishes base styles and typography classes.
+           -------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography Utility Classes */
+        .text-h1 {
+            font-size: var(--font-size-h1);
+            font-weight: 700;
+            line-height: var(--line-height-heading);
+        }
+        .text-h2 {
+            font-size: var(--font-size-h2);
+            font-weight: 600;
+            line-height: var(--line-height-heading);
+        }
+        .text-body {
+            font-size: var(--font-size-body);
+            line-height: var(--line-height-body);
+        }
+        .text-body--bold {
+            font-size: var(--font-size-body);
+            font-weight: 600;
+            line-height: var(--line-height-body);
+        }
+        .text-caption {
+            font-size: var(--font-size-caption);
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-body);
+        }
+
+
+        /* --------------------------------------------------
+           3. REUSABLE COMPONENTS
+           - These classes translate directly from Figma components.
+           -------------------------------------------------- */
+
+        /* 3.1. Button Component (with Variants) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-s) var(--spacing-m);
+            border-radius: var(--radius-m);
+            font-size: var(--font-size-body);
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn:focus-visible {
+            outline: 2px solid var(--color-primary); /* Accessibility: Visible focus state */
+            outline-offset: 2px;
+        }
+        /* Primary Variant */
+        .btn--primary {
+            background-color: var(--color-primary);
+            color: var(--color-surface);
+        }
+        .btn--primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+        /* Secondary Variant */
+        .btn--secondary {
+            background-color: var(--color-surface);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+        .btn--secondary:hover {
+            background-color: var(--color-background);
+        }
+        /* Tertiary Variant (Link-like) */
+        .btn--tertiary {
+            background: none;
+            color: var(--color-primary);
+            padding: 0;
+        }
+
+        /* 3.2. Card Component */
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-l);
+            padding: var(--spacing-l);
+            box-shadow: var(--shadow-m);
+        }
+        .card__header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-m);
+        }
+        .card__body {
+            padding: var(--spacing-m) 0;
+        }
+        .card__footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-s);
+        }
+
+        /* 3.3. Avatar Component */
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 3.4. Alert Component */
+        .alert {
+            padding: var(--spacing-s) var(--spacing-m);
+            border-radius: var(--radius-m);
+            margin-top: var(--spacing-m);
+        }
+        .alert--info {
+            background-color: #EBF5FF; /* A light blue for info */
+            color: var(--color-primary-hover);
+        }
+
+        /* 3.5. List Item Component */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--color-surface);
+            padding: var(--spacing-m);
+            border-radius: var(--radius-l);
+            margin-bottom: var(--spacing-s);
+        }
+
+        /* 3.6. Bottom Navigation Component */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--spacing-xs) 0;
+            position: sticky;
+            bottom: 0; /* Sticks to the bottom of the viewport */
+        }
+        .bottom-nav__item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-nav);
+            font-weight: 500;
+        }
+        .bottom-nav__icon {
+            font-size: 24px; /* Using emoji as placeholder */
+        }
+        .bottom-nav__item.active {
+            color: var(--color-primary); /* Active state */
+        }
+
+
+        /* --------------------------------------------------
+           4. LAYOUT
+           - Defines the overall structure of the app screen.
+           -------------------------------------------------- */
+        .mobile-wrapper {
+            max-width: 420px; /* Constrains width for mobile view */
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: var(--color-background);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .screen-header {
+            padding: var(--spacing-l);
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .screen-content {
+            flex-grow: 1; /* Ensures this area fills available space */
+            padding: var(--spacing-l);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This wrapper constrains the width to simulate a mobile app screen -->
+    <div class="mobile-wrapper">
+        
+        <!-- Screen Header -->
+        <header class="screen-header">
+            <h1 class="text-h1">Appointments</h1>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="screen-content">
+            
+            <!-- Upcoming Appointments Section -->
+            <section class="appointments-section">
+                <h2 class="text-h2">Upcoming</h2>
+                
+                <!-- Card Component -->
+                <div class="card">
+                    <div class="card__header">
+                        <div class="avatar">
+                            <img src="https://i.pravatar.cc/48?img=1" alt="Headshot of Dr. Evelyn Reed">
+                        </div>
+                        <div class="card__title">
+                            <h3 class="text-body--bold">Dr. Evelyn Reed</h3>
+                            <p class="text-caption">General Medicine</p>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <p class="text-body"><strong>Date & Time:</strong> Today, 2:30 PM</p>
+                        <p class="text-body"><strong>Type:</strong> Video Call</p>
+                    </div>
+                    <div class="card__footer">
+                        <button class="btn btn--secondary">Reschedule</button>
+                        <button class="btn btn--primary">Join Call</button>
+                    </div>
+                </div>
+
+                <!-- Alert Component -->
+                <div class="alert alert--info">
+                    <p class="text-caption">Please join 5 minutes before your scheduled time.</p>
+                </div>
+            </section>
+
+            <!-- Past Appointments Section -->
+            <section class="appointments-section">
+                <h2 class="text-h2">Past</h2>
+                
+                <!-- List Item Component -->
+                <div class="list-item">
+                    <div class="list-item__content">
+                        <h3 class="text-body--bold">Dr. Ben Carter</h3>
+                        <p class="text-caption">Dermatology - July 28, 2025</p>
+                    </div>
+                    <a href="#" class="btn btn--tertiary">View Summary</a>
+                </div>
+                 <div class="list-item">
+                    <div class="list-item__content">
+                        <h3 class="text-body--bold">Dr. Anya Sharma</h3>
+                        <p class="text-caption">Psychology - June 15, 2025</p>
+                    </div>
+                    <a href="#" class="btn btn--tertiary">View Summary</a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Component -->
+        <footer class="bottom-nav">
+            <a href="#" class="bottom-nav__item" aria-label="Home">
+                <span class="bottom-nav__icon">🏠</span> <!-- Placeholder Icon -->
+                <span class="bottom-nav__text">Home</span>
+            </a>
+            <a href="#" class="bottom-nav__item active" aria-label="Appointments" aria-current="page">
+                <span class="bottom-nav__icon">📅</span> <!-- Placeholder Icon -->
+                <span class="bottom-nav__text">Appointments</span>
+            </a>
+            <a href="#" class="bottom-nav__item" aria-label="Messages">
+                <span class="bottom-nav__icon">💬</span> <!-- Placeholder Icon -->
+                <span class="bottom-nav__text">Messages</span>
+            </a>
+            <a href="#" class="bottom-nav__item" aria-label="Profile">
+                <span class="bottom-nav__icon">👤</span> <!-- Placeholder Icon -->
+                <span class="bottom-nav__text">Profile</span>
+            </a>
+        </footer>
+    </div>
+
+</body>
+</html>
